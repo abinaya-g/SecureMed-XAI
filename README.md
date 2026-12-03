@@ -12,6 +12,7 @@ the experiments reported in Section 4 of the paper.
 | `code/run_inf.py`, `code/run_bench.py` | Post-hoc analyses on the saved checkpoint (CPU): per-attack detection/localization with confidence intervals, the predicted-versus-ground-truth mask gallery, and parameter counts / CPU latency of the ablation variants. |
 | `posthoc/` | Outputs of those two scripts (`per_attack.json`, `ablation_cost.json`, `fig_mask_gallery.png`). |
 | `analysis/` | Dependence-aware (cluster-level) sensitivity analyses added at revision: `cluster_sensitivity.py` runs from this folder using `test_predictions.npz`; `recompute_test_predictions.py` regenerates that file (set `SECUREMED_DATA` and `SECUREMED_CKPT`). |
+| `analysis/leakage_audit.py` | Image-level (not group-aware) near-duplicate leakage audit reported in Sections 1.3 and 4.14; run `python analysis/leakage_audit.py split_metadata.csv`. Output: `analysis/leakage_audit_output.txt`. |
 | `code/aes_timing_benchmark.py` | Steady-state AES-256-GCM / SHA-256 timing benchmark used in Section 4.10. |
 | `aes_timing_benchmark_output.txt` | Output of seven benchmark runs (laptop CPU). |
 | `split_metadata.csv` | The exact split: file path, class, SHA-256, perceptual hash, near-duplicate group id, split. |
